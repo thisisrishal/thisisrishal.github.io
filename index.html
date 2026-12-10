@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mohammed Rishal — Full-Stack & Mobile Engineer</title>
-<meta name="claude:search" content="A dark, minimal single-page developer portfolio for Mohammed Rishal, a full-stack and mobile software engineer in Kochi, India with 4+ years of experience. Visitors read a hero intro, about section, skills (Flutter, React, Next.js, Node.js, HubSpot CMS, WordPress), featured work areas, a work-experience timeline, education, and a contact section with copy-email. Modern monospace-accented design with a mint-green accent, smooth scrolling and subtle fade-in animations.">
+<meta name="claude:search" content="A dark, minimal single-page developer portfolio for Mohammed Rishal, a full-stack and mobile software engineer in Kochi, India with 4+ years of experience. Visitors read a hero intro, about section, skills (Flutter, React, Next.js, Node.js, HubSpot CMS, WordPress), a featured published app (Trackely, a Flutter expense tracker), AR/VR and company work areas, a work-experience timeline, education, and a contact section with copy-email. Modern monospace-accented design with a mint-green accent, smooth scrolling and subtle fade-in animations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -115,6 +115,11 @@
   .project:hover .arrow{color:var(--accent);transform:translate(3px,-3px)}
   .proj-body p{color:var(--muted);font-size:15px;margin-bottom:16px;max-width:620px}
   .proj-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .proj-links{display:flex;gap:14px;margin-top:14px}
+  .proj-links a{font-size:13px;color:var(--faint);font-family:'JetBrains Mono',monospace;transition:color .2s}
+  .proj-links a:hover{color:var(--accent)}
+  .badge{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(110,231,183,.25);padding:3px 9px;border-radius:999px;vertical-align:middle;margin-left:6px}
+  .proj-body h3 a:hover{color:var(--accent)}
 
   /* EXPERIENCE */
   .timeline{position:relative;padding-left:26px}
@@ -182,11 +187,6 @@
       <a href="#work" class="btn btn-primary">See my work →</a>
       <a href="#contact" class="btn btn-ghost">Get in touch</a>
     </div>
-    <div class="socials reveal">
-      <a href="https://www.linkedin.com/in/rishal-mohammed" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="mailto:mrishal.ap@gmail.com">Email ↗</a>
-      <a href="#" id="resumeLink">Résumé ↗</a>
-    </div>
   </header>
 
   <!-- ABOUT -->
@@ -196,7 +196,7 @@
     <div class="about-grid">
       <div class="reveal">
         <p>I'm a software engineer with <strong>4+ years of experience</strong> building things across the stack — from cross-platform mobile apps to custom web applications and content-driven websites. I started in mobile development and grew into full-stack web work.</p>
-        <p>Day to day I work with <strong>Flutter</strong> for mobile, <strong>React and Next.js</strong> for web interfaces, <strong>Node.js</strong> on the backend, and <strong>HubSpot CMS and WordPress</strong> for content platforms. I've even contributed to a Virtual Reality project, stretching beyond conventional web and mobile.</p>
+        <p>Day to day I work with <strong>Flutter</strong> for mobile, <strong>React and Next.js</strong> for web interfaces, <strong>Node.js</strong> on the backend, and <strong>HubSpot CMS and WordPress</strong> for content platforms. I've also built AR and VR applications, stretching beyond conventional web and mobile into immersive experiences.</p>
         <p>I'm a strong problem solver who enjoys breaking down ambiguous, complex challenges into workable solutions — and I mentor junior developers on coding practices and debugging. I progressed from Trainee to Software Engineer at <strong>White Rabbit Group</strong>.</p>
       </div>
       <div class="fact-card reveal">
@@ -220,7 +220,7 @@
       <div class="skill-card reveal"><h3><i>◆</i> Backend</h3><div class="tag-row"><span class="tag">Node.js</span><span class="tag">REST APIs</span><span class="tag">Python</span></div></div>
       <div class="skill-card reveal"><h3><i>◆</i> CMS</h3><div class="tag-row"><span class="tag">HubSpot CMS</span><span class="tag">HubL</span><span class="tag">WordPress</span><span class="tag">PHP</span></div></div>
       <div class="skill-card reveal"><h3><i>◆</i> Tools &amp; Design</h3><div class="tag-row"><span class="tag">Git</span><span class="tag">Figma</span></div></div>
-      <div class="skill-card reveal"><h3><i>◆</i> Strengths</h3><div class="tag-row"><span class="tag">Problem solving</span><span class="tag">Mentoring</span><span class="tag">Collaboration</span><span class="tag">VR</span></div></div>
+      <div class="skill-card reveal"><h3><i>◆</i> Strengths</h3><div class="tag-row"><span class="tag">Problem solving</span><span class="tag">Mentoring</span><span class="tag">Collaboration</span><span class="tag">AR</span><span class="tag">VR</span></div></div>
     </div>
   </section>
 
@@ -228,11 +228,21 @@
   <section id="work">
     <div class="reveal"><div class="eyebrow">03 — What I build</div>
     <h2 class="sec-title">Areas I've worked in</h2>
-    <p class="sec-intro">Representative areas of my work. Add specific projects, screenshots, and links when you're ready.</p></div>
+    <p class="sec-intro">A published personal app, plus the kinds of work I deliver day to day. Company projects are white-labelled, so they're described by type.</p></div>
     <div class="projects">
 
       <article class="project reveal">
         <div class="proj-num">01</div>
+        <div class="proj-body">
+          <h3><a href="https://play.google.com/store/apps/details?id=com.trackely.expensetracker" target="_blank" rel="noopener" style="color:inherit">Trackely — Auto Expense Tracker</a><span class="badge">Live on Google Play</span> <span class="arrow">↗</span></h3>
+          <p>A notification-based automatic expense tracker for Android, built and published solo. It reads bank SMS &amp; UPI payment alerts on-device to log spending automatically — no manual entry, no login, and fully private (data never leaves the phone). Includes budgets, insights, CSV/PDF export, and fingerprint app lock.</p>
+          <div class="proj-meta"><div class="tag-row"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Riverpod</span><span class="tag">Drift · SQLite</span><span class="tag">Firebase</span></div></div>
+          <div class="proj-links"><a href="https://play.google.com/store/apps/details?id=com.trackely.expensetracker" target="_blank" rel="noopener">Google Play ↗</a></div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="proj-num">02</div>
         <div class="proj-body">
           <h3>Custom web applications <span class="arrow">↗</span></h3>
           <p>Responsive, production-ready web apps for client projects — built with React and Next.js and backed by Node.js services and REST APIs.</p>
@@ -241,7 +251,7 @@
       </article>
 
       <article class="project reveal">
-        <div class="proj-num">02</div>
+        <div class="proj-num">03</div>
         <div class="proj-body">
           <h3>CMS-driven websites <span class="arrow">↗</span></h3>
           <p>Content platforms on HubSpot CMS and WordPress — from theme and template development through to full content integration for marketing teams.</p>
@@ -250,7 +260,7 @@
       </article>
 
       <article class="project reveal">
-        <div class="proj-num">03</div>
+        <div class="proj-num">04</div>
         <div class="proj-body">
           <h3>Cross-platform mobile apps <span class="arrow">↗</span></h3>
           <p>Flutter apps built from Figma designs into pixel-accurate, functional interfaces — where my engineering journey began.</p>
@@ -259,11 +269,11 @@
       </article>
 
       <article class="project reveal">
-        <div class="proj-num">04</div>
+        <div class="proj-num">05</div>
         <div class="proj-body">
-          <h3>Virtual Reality project <span class="arrow">↗</span></h3>
-          <p>Contributed to a VR project, extending my work beyond conventional web and mobile into immersive experiences.</p>
-          <div class="proj-meta"><div class="tag-row"><span class="tag">VR</span></div></div>
+          <h3>AR &amp; VR applications <span class="arrow">↗</span></h3>
+          <p>Built augmented and virtual reality applications, extending my work beyond conventional web and mobile into immersive, interactive experiences.</p>
+          <div class="proj-meta"><div class="tag-row"><span class="tag">AR</span><span class="tag">VR</span></div></div>
         </div>
       </article>
 
@@ -355,7 +365,6 @@
     try{await navigator.clipboard.writeText(email);showToast('Email copied ✓');}
     catch(e){showToast(email);}
   });
-  document.getElementById('resumeLink').addEventListener('click',(e)=>{e.preventDefault();showToast('Add your résumé link here');});
 
   document.getElementById('menuBtn').addEventListener('click',()=>{location.hash='contact';});
 </script>
