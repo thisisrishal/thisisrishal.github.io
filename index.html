@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Rishal — Full-Stack & Mobile Engineer</title>
+<meta name="claude:search" content="A dark, minimal single-page developer portfolio for Mohammed Rishal, a full-stack and mobile software engineer in Kochi, India with 4+ years of experience. Visitors read a hero intro, about section, skills (Flutter, React, Next.js, Node.js, HubSpot CMS, WordPress), featured work areas, a work-experience timeline, education, and a contact section with copy-email. Modern monospace-accented design with a mint-green accent, smooth scrolling and subtle fade-in animations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0b;
+    --bg-soft:#101012;
+    --card:#141417;
+    --card-hover:#1a1a1e;
+    --line:#26262b;
+    --text:#e8e8ea;
+    --muted:#9a9aa3;
+    --faint:#6a6a74;
+    --accent:#6ee7b7;
+    --accent-dim:rgba(110,231,183,.14);
+    --radius:14px;
+    --maxw:1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .mono{font-family:'JetBrains Mono',monospace}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent-dim);color:var(--accent)}
+
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(600px 400px at 85% -5%, rgba(110,231,183,.08), transparent 60%),
+      radial-gradient(700px 500px at 5% 20%, rgba(99,102,241,.06), transparent 60%);
+  }
+  .wrap{position:relative;z-index:1;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(10,10,11,.72);border-bottom:1px solid transparent;transition:border-color .3s}
+  nav.scrolled{border-bottom-color:var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .logo{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:16px;letter-spacing:-.3px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:30px;align-items:center}
+  .nav-links a{font-size:14px;color:var(--muted);transition:color .2s;position:relative}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:13px;color:var(--text)!important;transition:all .2s}
+  .nav-cta:hover{border-color:var(--accent);color:var(--accent)!important}
+  .menu-btn{display:none;background:none;border:0;color:var(--text);cursor:pointer;font-size:22px}
+  @media(max-width:720px){.nav-links{display:none}.menu-btn{display:block}}
+
+  /* HERO */
+  header{padding:110px 0 90px}
+  .avail{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:28px;font-family:'JetBrains Mono',monospace}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(110,231,183,.5);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(110,231,183,.5)}70%{box-shadow:0 0 0 7px rgba(110,231,183,0)}100%{box-shadow:0 0 0 0 rgba(110,231,183,0)}}
+  h1{font-size:clamp(40px,7vw,76px);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin-bottom:22px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:clamp(16px,2.2vw,20px);color:var(--muted);max-width:640px;margin-bottom:38px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-size:15px;font-weight:500;transition:all .2s;cursor:pointer;border:1px solid transparent}
+  .btn-primary{background:var(--accent);color:#06241a}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(110,231,183,.5)}
+  .btn-ghost{border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--faint);background:var(--card)}
+  .socials{display:flex;gap:18px;margin-top:46px;flex-wrap:wrap}
+  .socials a{color:var(--faint);font-size:14px;transition:color .2s;font-family:'JetBrains Mono',monospace}
+  .socials a:hover{color:var(--accent)}
+
+  /* SECTIONS */
+  section{padding:80px 0;scroll-margin-top:80px}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);margin-bottom:12px;letter-spacing:.02em}
+  .sec-title{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+  .sec-intro{color:var(--muted);max-width:560px;margin-bottom:46px}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:48px;align-items:start}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:34px}}
+  .about-grid p{color:var(--muted);margin-bottom:18px}
+  .about-grid strong{color:var(--text);font-weight:600}
+  .fact-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .fact-row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .fact-row:last-child{border-bottom:0;padding-bottom:0}
+  .fact-row:first-child{padding-top:0}
+  .fact-row span:first-child{color:var(--faint)}
+  .fact-row span:last-child{color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;text-align:right}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+  .skill-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:all .25s}
+  .skill-card:hover{border-color:var(--faint);transform:translateY(-3px)}
+  .skill-card h3{font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+  .skill-card h3 i{color:var(--accent);font-style:normal}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);background:var(--bg-soft);border:1px solid var(--line);padding:5px 10px;border-radius:7px}
+
+  /* PROJECTS */
+  .projects{display:grid;gap:20px}
+  .project{display:grid;grid-template-columns:120px 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:all .25s}
+  .project:hover{border-color:var(--faint);background:var(--card-hover)}
+  @media(max-width:620px){.project{grid-template-columns:1fr;gap:16px}}
+  .proj-num{font-family:'JetBrains Mono',monospace;font-size:46px;font-weight:600;color:var(--line);line-height:1}
+  .proj-body h3{font-size:21px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+  .proj-body h3 .arrow{color:var(--faint);transition:all .2s;font-size:18px}
+  .project:hover .arrow{color:var(--accent);transform:translate(3px,-3px)}
+  .proj-body p{color:var(--muted);font-size:15px;margin-bottom:16px;max-width:620px}
+  .proj-meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+
+  /* EXPERIENCE */
+  .timeline{position:relative;padding-left:26px}
+  .timeline::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:var(--line)}
+  .job{position:relative;padding-bottom:40px}
+  .job:last-child{padding-bottom:0}
+  .job::before{content:"";position:absolute;left:-26px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+  .job-when{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--faint);margin-bottom:6px}
+  .job h3{font-size:18px;font-weight:600}
+  .job .co{color:var(--accent);font-weight:500}
+  .job p{color:var(--muted);font-size:14px;margin-top:8px;max-width:640px}
+
+  /* EDUCATION */
+  .edu-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  .edu-card h3{font-size:17px;font-weight:600}
+  .edu-card p{color:var(--muted);font-size:14px;margin-top:4px}
+  .edu-card .when{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--faint);white-space:nowrap}
+
+  /* CONTACT */
+  .contact{text-align:center;padding:96px 0}
+  .contact h2{font-size:clamp(30px,5vw,52px);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+  .contact h2 em{font-style:normal;color:var(--accent)}
+  .contact p{color:var(--muted);max-width:480px;margin:0 auto 34px}
+  .contact-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .contact-email{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:11px 22px;display:inline-flex;gap:10px;align-items:center;cursor:pointer;transition:all .2s}
+  .contact-email:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);padding:30px 0;margin-top:40px}
+  .foot-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--faint);font-family:'JetBrains Mono',monospace}
+  .foot-inner a{color:var(--faint);transition:color .2s}
+  .foot-inner a:hover{color:var(--accent)}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--accent);color:#06241a;font-weight:600;font-size:14px;padding:11px 20px;border-radius:999px;opacity:0;transition:all .3s;z-index:100;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">mohammed<span>.</span>rishal</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <!-- HERO -->
+  <header>
+    <div class="avail reveal"><span class="dot"></span>Based in Kochi, India · Full-stack &amp; mobile</div>
+    <h1 class="reveal">Full-stack &amp; mobile<br>engineer building <em>web<br>and app products.</em></h1>
+    <p class="lede reveal">I'm Mohammed Rishal — a software engineer in Kochi with 4+ years building cross-platform mobile apps, custom web applications, and CMS-driven websites. I enjoy untangling complex problems across the whole stack.</p>
+    <div class="hero-actions reveal">
+      <a href="#work" class="btn btn-primary">See my work →</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+    <div class="socials reveal">
+      <a href="https://www.linkedin.com/in/rishal-mohammed" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="mailto:mrishal.ap@gmail.com">Email ↗</a>
+      <a href="#" id="resumeLink">Résumé ↗</a>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="reveal"><div class="eyebrow">01 — About</div>
+    <h2 class="sec-title">A bit about me</h2></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>I'm a software engineer with <strong>4+ years of experience</strong> building things across the stack — from cross-platform mobile apps to custom web applications and content-driven websites. I started in mobile development and grew into full-stack web work.</p>
+        <p>Day to day I work with <strong>Flutter</strong> for mobile, <strong>React and Next.js</strong> for web interfaces, <strong>Node.js</strong> on the backend, and <strong>HubSpot CMS and WordPress</strong> for content platforms. I've even contributed to a Virtual Reality project, stretching beyond conventional web and mobile.</p>
+        <p>I'm a strong problem solver who enjoys breaking down ambiguous, complex challenges into workable solutions — and I mentor junior developers on coding practices and debugging. I progressed from Trainee to Software Engineer at <strong>White Rabbit Group</strong>.</p>
+      </div>
+      <div class="fact-card reveal">
+        <div class="fact-row"><span>Location</span><span>Kochi, India</span></div>
+        <div class="fact-row"><span>Experience</span><span>4+ years</span></div>
+        <div class="fact-row"><span>Focus</span><span>Full-stack · Mobile</span></div>
+        <div class="fact-row"><span>Current</span><span>White Rabbit Group</span></div>
+        <div class="fact-row"><span>Reach me</span><span>Email · LinkedIn</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="reveal"><div class="eyebrow">02 — Skills</div>
+    <h2 class="sec-title">Tools I work with</h2>
+    <p class="sec-intro">A practical toolkit built up across mobile, web, and content platforms.</p></div>
+    <div class="skills-grid">
+      <div class="skill-card reveal"><h3><i>◆</i> Mobile</h3><div class="tag-row"><span class="tag">Flutter</span><span class="tag">Dart</span></div></div>
+      <div class="skill-card reveal"><h3><i>◆</i> Frontend</h3><div class="tag-row"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span></div></div>
+      <div class="skill-card reveal"><h3><i>◆</i> Backend</h3><div class="tag-row"><span class="tag">Node.js</span><span class="tag">REST APIs</span><span class="tag">Python</span></div></div>
+      <div class="skill-card reveal"><h3><i>◆</i> CMS</h3><div class="tag-row"><span class="tag">HubSpot CMS</span><span class="tag">HubL</span><span class="tag">WordPress</span><span class="tag">PHP</span></div></div>
+      <div class="skill-card reveal"><h3><i>◆</i> Tools &amp; Design</h3><div class="tag-row"><span class="tag">Git</span><span class="tag">Figma</span></div></div>
+      <div class="skill-card reveal"><h3><i>◆</i> Strengths</h3><div class="tag-row"><span class="tag">Problem solving</span><span class="tag">Mentoring</span><span class="tag">Collaboration</span><span class="tag">VR</span></div></div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="reveal"><div class="eyebrow">03 — What I build</div>
+    <h2 class="sec-title">Areas I've worked in</h2>
+    <p class="sec-intro">Representative areas of my work. Add specific projects, screenshots, and links when you're ready.</p></div>
+    <div class="projects">
+
+      <article class="project reveal">
+        <div class="proj-num">01</div>
+        <div class="proj-body">
+          <h3>Custom web applications <span class="arrow">↗</span></h3>
+          <p>Responsive, production-ready web apps for client projects — built with React and Next.js and backed by Node.js services and REST APIs.</p>
+          <div class="proj-meta"><div class="tag-row"><span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Node.js</span></div></div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="proj-num">02</div>
+        <div class="proj-body">
+          <h3>CMS-driven websites <span class="arrow">↗</span></h3>
+          <p>Content platforms on HubSpot CMS and WordPress — from theme and template development through to full content integration for marketing teams.</p>
+          <div class="proj-meta"><div class="tag-row"><span class="tag">HubSpot CMS</span><span class="tag">HubL</span><span class="tag">WordPress</span><span class="tag">PHP</span></div></div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="proj-num">03</div>
+        <div class="proj-body">
+          <h3>Cross-platform mobile apps <span class="arrow">↗</span></h3>
+          <p>Flutter apps built from Figma designs into pixel-accurate, functional interfaces — where my engineering journey began.</p>
+          <div class="proj-meta"><div class="tag-row"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Figma</span></div></div>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="proj-num">04</div>
+        <div class="proj-body">
+          <h3>Virtual Reality project <span class="arrow">↗</span></h3>
+          <p>Contributed to a VR project, extending my work beyond conventional web and mobile into immersive experiences.</p>
+          <div class="proj-meta"><div class="tag-row"><span class="tag">VR</span></div></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="reveal"><div class="eyebrow">04 — Experience</div>
+    <h2 class="sec-title">Where I've worked</h2></div>
+    <div class="timeline">
+      <div class="job reveal">
+        <div class="job-when">Aug 2023 — Present</div>
+        <h3>Software Engineer · <span class="co">White Rabbit Group</span></h3>
+        <p>Design and develop custom web applications with React and Next.js, build and maintain CMS-driven sites on HubSpot CMS and WordPress, and create backend services and APIs with Node.js. Break down complex, ambiguous problems across the stack and mentor junior developers.</p>
+      </div>
+      <div class="job reveal">
+        <div class="job-when">Aug 2022 — Aug 2023</div>
+        <h3>Trainee Software Engineer · <span class="co">White Rabbit Group</span></h3>
+        <p>Started in mobile development building cross-platform apps with Flutter and Dart, translating Figma designs into pixel-accurate interfaces. Grew into full-stack web development with React and Next.js before promotion to Software Engineer.</p>
+      </div>
+      <div class="job reveal">
+        <div class="job-when">2021 — 2022</div>
+        <h3>Flutter Developer · <span class="co">Brototype</span></h3>
+        <p>Built Flutter mobile applications in an intensive, self-paced software development program, strengthening core programming fundamentals and problem-solving ability.</p>
+      </div>
+      <div class="job reveal">
+        <div class="job-when">Aug 2021 — May 2022</div>
+        <h3>Internship Trainee · <span class="co">SoftLoom IT Solutions</span></h3>
+        <p>Gained hands-on exposure to a range of technologies, including Python, as part of foundational software development training.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" style="padding-top:0">
+    <div class="reveal"><div class="eyebrow">05 — Education</div>
+    <h2 class="sec-title">Education</h2></div>
+    <div class="edu-card reveal">
+      <div>
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <p>Safa Arts &amp; Science College, Pookattiri · University of Calicut</p>
+      </div>
+      <span class="when">2018 — 2021</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap reveal">
+    <div class="eyebrow" style="text-align:center">06 — Contact</div>
+    <h2>Let's build<br>something <em>great.</em></h2>
+    <p>Got a question or need clarity on something? Feel free to reach out — happy to help.</p>
+    <div class="contact-row">
+      <span class="contact-email" id="emailBtn">✉ mrishal.ap@gmail.com</span>
+      <a class="contact-email" href="https://www.linkedin.com/in/rishal-mohammed" target="_blank" rel="noopener">in · LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>© 2026 Mohammed Rishal. Built with care.</span>
+    <div style="display:flex;gap:18px">
+      <a href="https://www.linkedin.com/in/rishal-mohammed" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:mrishal.ap@gmail.com">Email</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Email copied to clipboard</div>
+
+<script>
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10));
+
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach((e)=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i,4)*60)+'ms';io.observe(el);});
+
+  const toast=document.getElementById('toast');
+  function showToast(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800);}
+  document.getElementById('emailBtn').addEventListener('click',async()=>{
+    const email='mrishal.ap@gmail.com';
+    try{await navigator.clipboard.writeText(email);showToast('Email copied ✓');}
+    catch(e){showToast(email);}
+  });
+  document.getElementById('resumeLink').addEventListener('click',(e)=>{e.preventDefault();showToast('Add your résumé link here');});
+
+  document.getElementById('menuBtn').addEventListener('click',()=>{location.hash='contact';});
+</script>
+</body>
+</html>
