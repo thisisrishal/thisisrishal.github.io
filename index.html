@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mohammed Rishal — Full-Stack & Mobile Engineer</title>
-<meta name="claude:search" content="A dark, minimal single-page developer portfolio for Mohammed Rishal, a full-stack and mobile software engineer in Kochi, India with 4+ years of experience. Visitors read a hero intro, about section, skills (Flutter, React, Next.js, Node.js, HubSpot CMS, WordPress), a featured published app (Trackely, a Flutter expense tracker), AR/VR and company work areas, a work-experience timeline, and a contact section with copy-email. Modern monospace-accented design with a mint-green accent, smooth scrolling and subtle fade-in animations.">
+<meta name="claude:search" content="A dark, minimal single-page developer portfolio for Mohammed Rishal, a full-stack and mobile software engineer in Kochi, India with 4+ years of experience. Visitors read a hero intro, about section, skills (Flutter, React, Next.js, Node.js, HubSpot CMS, WordPress), a case study of an AI tool that auto-briefs a dev team each morning, a featured published app (Trackely, a Flutter expense tracker), AR/VR and company work areas, a work-experience timeline, and a contact section with copy-email. Modern monospace-accented design with a mint-green accent, smooth scrolling and subtle fade-in animations.">
 <meta name="description" content="Mohammed Rishal — full-stack & mobile engineer in Kochi, India. 4+ years solving problems with React, Next.js, Flutter and Node.js.">
 <!-- Open Graph / link preview -->
 <meta property="og:type" content="website">
@@ -117,6 +117,26 @@
   .tag-row{display:flex;flex-wrap:wrap;gap:8px}
   .tag{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);background:var(--bg-soft);border:1px solid var(--line);padding:5px 10px;border-radius:7px}
 
+  /* CASE STUDY */
+  .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+  @media(max-width:760px){.case-grid{grid-template-columns:1fr}}
+  .case-col{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .case-label{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:18px}
+  .case-label--problem{color:#f3a7a7;background:rgba(243,167,167,.1);border:1px solid rgba(243,167,167,.24)}
+  .case-label--solution{color:var(--accent);background:var(--accent-dim);border:1px solid rgba(110,231,183,.25)}
+  .case-col p{color:var(--muted);margin-bottom:14px;font-size:15px}
+  .case-col strong{color:var(--text);font-weight:600}
+  .case-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .case-list li{color:var(--muted);padding-left:22px;position:relative;font-size:15px;line-height:1.55}
+  .case-list li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .case-list--tight{gap:9px;margin:2px 0 16px}
+  .case-impact{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+  @media(max-width:620px){.case-impact{grid-template-columns:repeat(2,1fr)}}
+  .impact-item{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .impact-big{font-size:20px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+  .impact-sm{font-size:13px;color:var(--muted);margin-top:5px}
+  .case-tags{display:flex;flex-wrap:wrap;gap:8px}
+
   /* PROJECTS */
   .projects{display:grid;gap:20px}
   .project{display:grid;grid-template-columns:120px 1fr;gap:28px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:all .25s}
@@ -181,6 +201,7 @@
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
+      <a href="#case">Case study</a>
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
       <a href="#contact" class="nav-cta">Get in touch</a>
@@ -238,9 +259,49 @@
     </div>
   </section>
 
+  <!-- CASE STUDY -->
+  <section id="case">
+    <div class="reveal"><div class="eyebrow">03 — Problem I solved</div>
+    <h2 class="sec-title">An AI desk that briefs the team every morning</h2>
+    <p class="sec-intro">A real problem I took end-to-end — from spotting the pain to shipping the tool.</p></div>
+
+    <div class="case-grid">
+      <div class="case-col reveal">
+        <span class="case-label case-label--problem">The problem</span>
+        <ul class="case-list">
+          <li>A team juggling <strong>multiple projects every day</strong>, with constant context-switching.</li>
+          <li>In the rush, <strong>important details in incoming requests slipped through.</strong></li>
+          <li>Before starting a task, developers had to <strong>stop and re-study the whole project</strong> — losing hours just to understand what was really being asked.</li>
+        </ul>
+      </div>
+
+      <div class="case-col reveal">
+        <span class="case-label case-label--solution">What I built</span>
+        <p>An AI-powered "adhoc desk." Every morning it reads each incoming task and investigates it automatically — working strictly <strong>read-only</strong> across the codebase, project docs and live sites. For each task it writes a ready brief:</p>
+        <ul class="case-list case-list--tight">
+          <li>What's being asked, and what it found — <strong>every fact linked to its source</strong></li>
+          <li>A suggested plan, blockers, and an effort estimate</li>
+          <li>A draft reply, ready to send</li>
+        </ul>
+        <p>Developers open a task <strong>already informed, in one click</strong> — no cold starts.</p>
+      </div>
+    </div>
+
+    <div class="case-impact reveal">
+      <div class="impact-item"><div class="impact-big">Same-day</div><div class="impact-sm">clarity on every task</div></div>
+      <div class="impact-item"><div class="impact-big">Hours → minutes</div><div class="impact-sm">of research per task</div></div>
+      <div class="impact-item"><div class="impact-big">Fewer misses</div><div class="impact-sm">details caught up front</div></div>
+      <div class="impact-item"><div class="impact-big">One dashboard</div><div class="impact-sm">the whole team aligned</div></div>
+    </div>
+
+    <div class="case-tags reveal">
+      <span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">AI Agents</span><span class="tag">Claude Agent SDK</span><span class="tag">Hono</span><span class="tag">Docker</span>
+    </div>
+  </section>
+
   <!-- WORK -->
   <section id="work">
-    <div class="reveal"><div class="eyebrow">03 — What I build</div>
+    <div class="reveal"><div class="eyebrow">04 — What I build</div>
     <h2 class="sec-title">Areas I've worked in</h2>
     <p class="sec-intro">I've delivered <strong style="color:var(--text)">100+ projects</strong> across my roles. Most are white-labelled agency and company work I can't share publicly under confidentiality, so they're described by type here — alongside a personal app I built and published myself.</p></div>
     <div class="projects">
@@ -296,7 +357,7 @@
 
   <!-- EXPERIENCE -->
   <section id="experience">
-    <div class="reveal"><div class="eyebrow">04 — Experience</div>
+    <div class="reveal"><div class="eyebrow">05 — Experience</div>
     <h2 class="sec-title">Where I've worked</h2></div>
     <div class="timeline">
       <div class="job reveal">
@@ -328,7 +389,7 @@
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap reveal">
-    <div class="eyebrow" style="text-align:center">05 — Contact</div>
+    <div class="eyebrow" style="text-align:center">06 — Contact</div>
     <h2>Let's build<br>something <em>great.</em></h2>
     <p>Got a question or need clarity on something? Feel free to reach out — happy to help.</p>
     <div class="contact-row">
