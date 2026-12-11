@@ -98,8 +98,8 @@
   .sec-intro{color:var(--muted);max-width:560px;margin-bottom:46px}
 
   /* ABOUT */
-  .about-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:56px;align-items:center}
-  .about-grid>.portrait{max-width:400px;width:100%;margin-left:auto}
+  .about-lead{max-width:760px}
+  .about-lead p+p{margin-top:18px}
   .about-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--line)}
   .stat{padding:26px 24px;border-right:1px solid var(--line)}
   .stat:last-child{border-right:0;padding-right:0}
@@ -276,13 +276,10 @@
   <section id="about">
     <div class="reveal"><div class="eyebrow">01 · About</div>
     <h2 class="sec-title">A bit about me</h2></div>
-    <div class="about-grid">
-      <div class="reveal">
-        <p>I'm a software engineer with <strong>4+ years of experience</strong> building things across the stack, from cross-platform mobile apps to custom web applications and content-driven websites. I started in mobile development and grew into full-stack web work.</p>
-        <p>Day to day I work with <strong>Flutter</strong> for mobile, <strong>React and Next.js</strong> for web interfaces, <strong>Node.js</strong> on the backend, and <strong>HubSpot CMS and WordPress</strong> for content platforms. I've also built AR and VR applications, stretching beyond conventional web and mobile into immersive experiences.</p>
-        <p>I'm a strong problem solver who enjoys breaking down ambiguous, complex challenges into workable solutions, and I mentor junior developers on coding practices and debugging. Today I build across the stack as a Software Engineer at <strong>White Rabbit Group</strong>.</p>
-      </div>
-      <figure class="portrait reveal"><img src="assets/me.webp" alt="Portrait of Mohammed Rishal" width="480" height="480" loading="lazy"></figure>
+    <div class="about-lead reveal">
+      <p>I'm a software engineer with <strong>4+ years of experience</strong> building things across the stack, from cross-platform mobile apps to custom web applications and content-driven websites. I started in mobile development and grew into full-stack web work.</p>
+      <p>Day to day I work with <strong>Flutter</strong> for mobile, <strong>React and Next.js</strong> for web interfaces, <strong>Node.js</strong> on the backend, and <strong>HubSpot CMS and WordPress</strong> for content platforms. I've also built AR and VR applications, stretching beyond conventional web and mobile into immersive experiences.</p>
+      <p>I'm a strong problem solver who enjoys breaking down ambiguous, complex challenges into workable solutions, and I mentor junior developers on coding practices and debugging. Today I build across the stack as a Software Engineer at <strong>White Rabbit Group</strong>.</p>
     </div>
     <div class="about-stats reveal">
       <div class="stat"><div class="stat-num">4+</div><div class="stat-label">Years of experience</div></div>
