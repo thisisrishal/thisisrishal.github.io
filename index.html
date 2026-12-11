@@ -107,6 +107,10 @@
   .fact-row:first-child{padding-top:0}
   .fact-row span:first-child{color:var(--faint)}
   .fact-row span:last-child{color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;text-align:right}
+  .about-right{display:flex;flex-direction:column;gap:20px}
+  .portrait{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);position:relative;background:var(--bg-soft);box-shadow:0 18px 50px -24px rgba(0,0,0,.7)}
+  .portrait img{display:block;width:100%;height:auto}
+  .portrait::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(110,231,183,.12);pointer-events:none}
 
   /* SKILLS */
   .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
@@ -269,13 +273,16 @@
         <p>Day to day I work with <strong>Flutter</strong> for mobile, <strong>React and Next.js</strong> for web interfaces, <strong>Node.js</strong> on the backend, and <strong>HubSpot CMS and WordPress</strong> for content platforms. I've also built AR and VR applications, stretching beyond conventional web and mobile into immersive experiences.</p>
         <p>I'm a strong problem solver who enjoys breaking down ambiguous, complex challenges into workable solutions — and I mentor junior developers on coding practices and debugging. I progressed from Trainee to Software Engineer at <strong>White Rabbit Group</strong>.</p>
       </div>
-      <div class="fact-card reveal">
+      <div class="about-right reveal">
+        <figure class="portrait"><img src="assets/me.webp" alt="Portrait of Mohammed Rishal" width="480" height="480" loading="lazy"></figure>
+        <div class="fact-card">
         <div class="fact-row"><span>Location</span><span>Kochi, India</span></div>
         <div class="fact-row"><span>Experience</span><span>4+ years</span></div>
         <div class="fact-row"><span>Projects</span><span>100+ delivered</span></div>
         <div class="fact-row"><span>Focus</span><span>Full-stack · Mobile</span></div>
         <div class="fact-row"><span>Current</span><span>White Rabbit Group</span></div>
         <div class="fact-row"><span>Reach me</span><span>Email · LinkedIn</span></div>
+        </div>
       </div>
     </div>
   </section>
