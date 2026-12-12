@@ -521,86 +521,81 @@
 
   document.getElementById('menuBtn').addEventListener('click',()=>{location.hash='contact';});
 
-  // Dot-grid with cursor spotlight + soft ambient glow
+  // Interactive particle constellation
   (function(){
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = matchMedia('(pointer:fine)').matches;
     const cv = document.getElementById('fx');
     if(!cv) return;
     const ctx = cv.getContext('2d');
-    const SP = 34, R = 165, ACC = [250,76,79];
-    let W,H,DPR, grid, gctx, dots=[];
+    const LINK = 132, MR = 190, ACC = [250,76,79];
+    let W,H,DPR, pts=[];
     function build(){
       DPR = Math.min(2, window.devicePixelRatio||1);
       W = innerWidth; H = innerHeight;
       cv.width = W*DPR; cv.height = H*DPR;
       cv.style.width = W+'px'; cv.style.height = H+'px';
       ctx.setTransform(DPR,0,0,DPR,0,0);
-      grid = document.createElement('canvas');
-      grid.width = W*DPR; grid.height = H*DPR;
-      gctx = grid.getContext('2d'); gctx.setTransform(DPR,0,0,DPR,0,0);
-      gctx.fillStyle = 'rgba(255,255,255,0.045)';
-      dots = [];
-      for(let y=SP; y<H; y+=SP) for(let x=SP; x<W; x+=SP){
-        dots.push([x,y]);
-        gctx.beginPath(); gctx.arc(x,y,1.1,0,6.2832); gctx.fill();
+      const n = Math.max(28, Math.min(104, Math.floor(W*H/15000)));
+      pts = [];
+      for(let i=0;i<n;i++){
+        pts.push({x:Math.random()*W, y:Math.random()*H,
+          vx:(Math.random()-0.5)*0.28, vy:(Math.random()-0.5)*0.28,
+          r:Math.random()*1.1+0.9});
       }
-      if(reduce) staticDraw();
+      if(reduce){ step(true); draw(); }
     }
-    function staticDraw(){ ctx.clearRect(0,0,W,H); ctx.drawImage(grid,0,0,W,H); }
-
-    // soft ambient glows under the grid
-    const pal = [[250,76,79],[255,122,82]];
-    const blobs = [];
-    for(let i=0;i<2;i++){
-      blobs.push({bx:0.25+i*0.5, by:0.3+Math.random()*0.3,
-        r:340+Math.random()*180, ph:Math.random()*6.28, sp:0.0014+Math.random()*0.0012,
-        amp:0.08+Math.random()*0.08, base:0.04+Math.random()*0.02, col:pal[i%pal.length]});
+    function step(freeze){
+      for(const p of pts){
+        if(!freeze){
+          p.x+=p.vx; p.y+=p.vy;
+          if(p.x<0||p.x>W) p.vx*=-1;
+          if(p.y<0||p.y>H) p.vy*=-1;
+          p.x=Math.max(0,Math.min(W,p.x)); p.y=Math.max(0,Math.min(H,p.y));
+        }
+      }
     }
-
-    let mx=W*0.5, my=H*0.4, sx=mx, sy=my, seen=false;
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      // links between particles
+      for(let i=0;i<pts.length;i++){
+        const a=pts[i];
+        for(let j=i+1;j<pts.length;j++){
+          const b=pts[j], dx=a.x-b.x, dy=a.y-b.y, d2=dx*dx+dy*dy;
+          if(d2>LINK*LINK) continue;
+          const o=(1-Math.sqrt(d2)/LINK)*0.14;
+          ctx.strokeStyle=`rgba(255,255,255,${o})`;
+          ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+        }
+      }
+      // mouse node links (coral)
+      if(fine && seen){
+        for(const p of pts){
+          const dx=p.x-sx, dy=p.y-sy, d2=dx*dx+dy*dy;
+          if(d2>MR*MR) continue;
+          const o=(1-Math.sqrt(d2)/MR);
+          ctx.strokeStyle=`rgba(${ACC[0]},${ACC[1]},${ACC[2]},${o*0.33})`;
+          ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(sx,sy); ctx.stroke();
+        }
+      }
+      // particles
+      for(const p of pts){
+        const near = (fine&&seen) ? Math.max(0,1-Math.hypot(p.x-sx,p.y-sy)/MR) : 0;
+        const c = near>0 ? `rgba(${ACC[0]},${ACC[1]},${ACC[2]},${0.5+near*0.4})` : 'rgba(235,235,232,0.5)';
+        ctx.fillStyle=c; ctx.beginPath(); ctx.arc(p.x,p.y,p.r+near*1.1,0,6.2832); ctx.fill();
+      }
+    }
+    let mx=0, my=0, sx=0, sy=0, seen=false;
     if(fine){ addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; seen=true; }); }
 
     build(); addEventListener('resize', build);
 
     function frame(){
-      ctx.clearRect(0,0,W,H);
-      // ambient warm glow
-      ctx.globalCompositeOperation='lighter';
-      for(const b of blobs){
-        b.ph += b.sp;
-        const cx=(b.bx+Math.cos(b.ph)*b.amp)*W, cy=(b.by+Math.sin(b.ph*0.8)*b.amp)*H;
-        const a=b.base*(0.6+0.4*Math.sin(b.ph*0.5)), r=b.r;
-        const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r);
-        g.addColorStop(0,`rgba(${b.col[0]},${b.col[1]},${b.col[2]},${a})`);
-        g.addColorStop(1,`rgba(${b.col[0]},${b.col[1]},${b.col[2]},0)`);
-        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,r,0,6.2832); ctx.fill();
-      }
-      ctx.globalCompositeOperation='source-over';
-      // base dot grid
-      ctx.drawImage(grid,0,0,W,H);
-      // cursor spotlight
-      if(fine && seen){
-        sx+=(mx-sx)*0.12; sy+=(my-sy)*0.12;
-        ctx.globalCompositeOperation='lighter';
-        const gr=ctx.createRadialGradient(sx,sy,0,sx,sy,R*1.25);
-        gr.addColorStop(0,`rgba(${ACC[0]},${ACC[1]},${ACC[2]},0.14)`);
-        gr.addColorStop(1,`rgba(${ACC[0]},${ACC[1]},${ACC[2]},0)`);
-        ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(sx,sy,R*1.25,0,6.2832); ctx.fill();
-        const x0=sx-R,x1=sx+R,y0=sy-R,y1=sy+R;
-        for(let i=0;i<dots.length;i++){
-          const x=dots[i][0], y=dots[i][1];
-          if(x<x0||x>x1||y<y0||y>y1) continue;
-          const d=Math.hypot(x-sx,y-sy); if(d>R) continue;
-          const t=1-d/R;
-          ctx.fillStyle=`rgba(${ACC[0]},${ACC[1]},${ACC[2]},${0.7*t})`;
-          ctx.beginPath(); ctx.arc(x,y,1.1+2*t,0,6.2832); ctx.fill();
-        }
-        ctx.globalCompositeOperation='source-over';
-      }
+      if(fine){ sx+=(mx-sx)*0.14; sy+=(my-sy)*0.14; }
+      step(false); draw();
       requestAnimationFrame(frame);
     }
-    if(reduce) staticDraw(); else requestAnimationFrame(frame);
+    if(!reduce) requestAnimationFrame(frame);
   })();
 </script>
 </body>
