@@ -521,22 +521,24 @@
 
   document.getElementById('menuBtn').addEventListener('click',()=>{location.hash='contact';});
 
-  // Living background: drifting glow particles over a slow aurora
+  // Living universe: distant stars, aurora + nebula, drifting motes, comet cursor trail
   (function(){
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = matchMedia('(pointer:fine)').matches;
     const cv = document.getElementById('fx');
     if(!cv) return;
     const ctx = cv.getContext('2d');
-    const ACC=[250,76,79], WARM=[255,138,76], PINK=[255,96,128], SOFT=[236,236,232];
-    let W,H,DPR, parts=[], auro=[];
+    const ACC=[250,76,79], WARM=[255,138,76], PINK=[255,96,128], SOFT=[236,236,232], VIO=[138,120,230];
+    const TMAX=74;
+    let W,H,DPR, parts=[], auro=[], stars=[], trail=[];
     function build(){
       DPR = Math.min(2, window.devicePixelRatio||1);
       W = innerWidth; H = innerHeight;
       cv.width = W*DPR; cv.height = H*DPR;
       cv.style.width = W+'px'; cv.style.height = H+'px';
       ctx.setTransform(DPR,0,0,DPR,0,0);
-      const n = Math.max(32, Math.min(116, Math.floor(W*H/13000)));
+      // drifting glow motes
+      const n = Math.max(28, Math.min(104, Math.floor(W*H/14000)));
       const cols=[ACC,WARM,PINK,SOFT,SOFT];
       parts=[];
       for(let i=0;i<n;i++){
@@ -545,13 +547,21 @@
           r:0.9+Math.random()*1.7, tw:Math.random()*6.28, tws:0.008+Math.random()*0.02,
           col:cols[(Math.random()*cols.length)|0]});
       }
-      const acol=[ACC,WARM,PINK];
-      auro=[];
-      for(let i=0;i<3;i++){
-        auro.push({bx:Math.random(), by:0.15+Math.random()*0.7, r:360+Math.random()*220,
-          ph:Math.random()*6.28, sp:0.0012+Math.random()*0.0011, amp:0.12+Math.random()*0.12,
-          base:0.05+Math.random()*0.03, col:acol[i%3]});
+      // faint distant stars (universe depth)
+      const sn = Math.max(60, Math.min(250, Math.floor(W*H/5400)));
+      stars=[];
+      for(let i=0;i<sn;i++){
+        stars.push({x:Math.random()*W, y:Math.random()*H, vy:0.008+Math.random()*0.035,
+          r:0.3+Math.random()*0.7, tw:Math.random()*6.28, tws:0.006+Math.random()*0.02,
+          col: Math.random()<0.18 ? [255,208,186] : SOFT});
       }
+      // aurora with a faint violet nebula
+      auro=[
+        {bx:Math.random(), by:0.2+Math.random()*0.5, r:380+Math.random()*200, ph:Math.random()*6.28, sp:0.0012, amp:0.13, base:0.05, col:ACC},
+        {bx:Math.random(), by:0.2+Math.random()*0.5, r:360+Math.random()*200, ph:Math.random()*6.28, sp:0.0011, amp:0.14, base:0.045, col:WARM},
+        {bx:Math.random(), by:0.2+Math.random()*0.5, r:340+Math.random()*200, ph:Math.random()*6.28, sp:0.0013, amp:0.12, base:0.04, col:PINK},
+        {bx:Math.random(), by:0.15+Math.random()*0.5, r:430+Math.random()*220, ph:Math.random()*6.28, sp:0.0009, amp:0.11, base:0.035, col:VIO}
+      ];
       if(reduce) draw(true);
     }
     function rg(x,y,r,c,a){
@@ -560,23 +570,38 @@
       g.addColorStop(1,`rgba(${c[0]},${c[1]},${c[2]},0)`);
       ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill();
     }
-    let mx=0, my=0, sx=0, sy=0, seen=false;
-    if(fine){ addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; seen=true; }); }
+    let mx=0, my=0, sx=0, sy=0, pmx=0, pmy=0, seen=false;
+    if(fine){ addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; if(!seen){ sx=mx; sy=my; pmx=mx; pmy=my; } seen=true; }); }
 
     build(); addEventListener('resize', build);
 
+    function spawnTrail(spd,dx,dy){
+      const cnt = Math.min(3, 1+(spd/9|0));
+      for(let i=0;i<cnt;i++){
+        if(trail.length>=TMAX) trail.shift();
+        const col=[ACC,WARM,PINK][(Math.random()*3)|0];
+        trail.push({x:sx+(Math.random()-0.5)*8, y:sy+(Math.random()-0.5)*8,
+          vx:dx*0.09+(Math.random()-0.5)*0.5, vy:dy*0.09+(Math.random()-0.5)*0.5,
+          r:1.1+Math.random()*1.9, life:1, dec:0.022+Math.random()*0.02, col});
+      }
+    }
     function draw(freeze){
       ctx.clearRect(0,0,W,H);
       ctx.globalCompositeOperation='lighter';
-      // slow drifting aurora
+      // distant stars
+      for(const s of stars){
+        if(!freeze){ s.y+=s.vy; if(s.y>H+2)s.y=-2; s.tw+=s.tws; }
+        const a=0.16+0.22*(0.5+0.5*Math.sin(s.tw));
+        ctx.fillStyle=`rgba(${s.col[0]},${s.col[1]},${s.col[2]},${a})`;
+        ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.2832); ctx.fill();
+      }
+      // aurora + faint nebula
       for(const a of auro){
         if(!freeze) a.ph+=a.sp;
         const cx=(a.bx+Math.cos(a.ph)*a.amp)*W, cy=(a.by+Math.sin(a.ph*0.8)*a.amp)*H;
         rg(cx,cy,a.r,a.col,a.base*(0.6+0.4*Math.sin(a.ph*0.5)));
       }
-      // soft glow trailing the cursor
-      if(fine && seen){ if(!freeze){ sx+=(mx-sx)*0.1; sy+=(my-sy)*0.1; } rg(sx,sy,210,ACC,0.10); }
-      // drifting twinkling particles
+      // drifting twinkling motes
       for(const p of parts){
         if(!freeze){
           p.x+=p.vx; p.y+=p.vy; p.tw+=p.tws;
@@ -590,6 +615,22 @@
         rg(p.x, p.y, (p.r+boost*1.6)*3.4, p.col, a*0.5);
         ctx.fillStyle=`rgba(${p.col[0]},${p.col[1]},${p.col[2]},${Math.min(1,a+0.25)})`;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r+boost*1.2, 0, 6.2832); ctx.fill();
+      }
+      // comet trail streaming with the cursor
+      if(fine && seen){
+        if(!freeze){ sx+=(mx-sx)*0.22; sy+=(my-sy)*0.22; }
+        const dx=mx-pmx, dy=my-pmy, spd=Math.hypot(dx,dy);
+        pmx=mx; pmy=my;
+        if(!freeze && spd>0.6) spawnTrail(spd,dx,dy);
+        rg(sx,sy,66,ACC,0.14);
+      }
+      for(let i=trail.length-1;i>=0;i--){
+        const t=trail[i];
+        if(!freeze){ t.x+=t.vx; t.y+=t.vy; t.vx*=0.94; t.vy*=0.94; t.life-=t.dec; }
+        if(t.life<=0){ trail.splice(i,1); continue; }
+        rg(t.x,t.y,t.r*4.2,t.col,t.life*0.5);
+        ctx.fillStyle=`rgba(${t.col[0]},${t.col[1]},${t.col[2]},${Math.min(1,t.life*0.95)})`;
+        ctx.beginPath(); ctx.arc(t.x,t.y,t.r,0,6.2832); ctx.fill();
       }
       ctx.globalCompositeOperation='source-over';
     }
