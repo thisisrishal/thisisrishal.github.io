@@ -101,6 +101,9 @@
   /* ABOUT */
   .about-lead{max-width:760px}
   .about-lead p+p{margin-top:18px}
+  .about-head{display:flex;align-items:center;gap:20px}
+  .avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid var(--line);box-shadow:0 8px 24px -12px rgba(0,0,0,.8);flex:none}
+  @media(max-width:600px){.avatar{width:58px;height:58px}}
   .about-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--line)}
   .stat{padding:26px 24px;border-right:1px solid var(--line)}
   .stat:last-child{border-right:0;padding-right:0}
@@ -276,8 +279,11 @@
 
   <!-- ABOUT -->
   <section id="about">
-    <div class="reveal"><div class="eyebrow">01 · About</div>
-    <h2 class="sec-title">A bit about me</h2></div>
+    <div class="about-head reveal">
+      <img class="avatar" src="assets/me.webp" alt="Mohammed Rishal" width="72" height="72" loading="lazy">
+      <div><div class="eyebrow">01 · About</div>
+      <h2 class="sec-title">A bit about me</h2></div>
+    </div>
     <div class="about-lead reveal">
       <p>I'm a software engineer with <strong>4+ years of experience</strong> building things across the stack, from cross-platform mobile apps to custom web applications and content-driven websites. I started in mobile development and grew into full-stack web work.</p>
       <p>Day to day I work with <strong>Flutter</strong> for mobile, <strong>React and Next.js</strong> for web interfaces, <strong>Node.js</strong> on the backend, and <strong>HubSpot CMS and WordPress</strong> for content platforms. I've also built AR and VR applications, stretching beyond conventional web and mobile into immersive experiences.</p>
@@ -528,9 +534,9 @@
     const cv = document.getElementById('fx');
     if(!cv) return;
     const ctx = cv.getContext('2d');
-    const ACC=[250,76,79], WARM=[255,138,76], PINK=[255,96,128], SOFT=[236,236,232], VIO=[138,120,230];
+    const ACC=[250,76,79], WARM=[255,138,76], PINK=[255,96,128], SOFT=[236,236,232], VIO=[138,120,230], BLUE=[86,120,232];
     const TMAX=74;
-    let W,H,DPR, parts=[], auro=[], stars=[], trail=[];
+    let W,H,DPR, parts=[], auro=[], stars=[], trail=[], shoots=[], nextShoot=0;
     function build(){
       DPR = Math.min(2, window.devicePixelRatio||1);
       W = innerWidth; H = innerHeight;
@@ -548,19 +554,22 @@
           col:cols[(Math.random()*cols.length)|0]});
       }
       // faint distant stars (universe depth)
-      const sn = Math.max(60, Math.min(250, Math.floor(W*H/5400)));
+      const sn = Math.max(90, Math.min(360, Math.floor(W*H/3600)));
       stars=[];
       for(let i=0;i<sn;i++){
+        const bright = Math.random()<0.08;
         stars.push({x:Math.random()*W, y:Math.random()*H, vy:0.008+Math.random()*0.035,
-          r:0.3+Math.random()*0.7, tw:Math.random()*6.28, tws:0.006+Math.random()*0.02,
-          col: Math.random()<0.18 ? [255,208,186] : SOFT});
+          r:(bright?1.0:0.3)+Math.random()*0.7, tw:Math.random()*6.28, tws:0.006+Math.random()*0.02, mul:bright?1.9:1,
+          col: Math.random()<0.16 ? [255,208,186] : (Math.random()<0.1 ? [205,215,255] : SOFT)});
       }
+      nextShoot = performance.now()+1500+Math.random()*3000;
       // aurora with a faint violet nebula
       auro=[
         {bx:Math.random(), by:0.2+Math.random()*0.5, r:380+Math.random()*200, ph:Math.random()*6.28, sp:0.0012, amp:0.13, base:0.05, col:ACC},
         {bx:Math.random(), by:0.2+Math.random()*0.5, r:360+Math.random()*200, ph:Math.random()*6.28, sp:0.0011, amp:0.14, base:0.045, col:WARM},
         {bx:Math.random(), by:0.2+Math.random()*0.5, r:340+Math.random()*200, ph:Math.random()*6.28, sp:0.0013, amp:0.12, base:0.04, col:PINK},
-        {bx:Math.random(), by:0.15+Math.random()*0.5, r:430+Math.random()*220, ph:Math.random()*6.28, sp:0.0009, amp:0.11, base:0.035, col:VIO}
+        {bx:Math.random(), by:0.15+Math.random()*0.5, r:430+Math.random()*220, ph:Math.random()*6.28, sp:0.0009, amp:0.11, base:0.055, col:VIO},
+        {bx:Math.random(), by:0.2+Math.random()*0.5, r:400+Math.random()*220, ph:Math.random()*6.28, sp:0.001, amp:0.12, base:0.042, col:BLUE}
       ];
       if(reduce) draw(true);
     }
@@ -591,9 +600,30 @@
       // distant stars
       for(const s of stars){
         if(!freeze){ s.y+=s.vy; if(s.y>H+2)s.y=-2; s.tw+=s.tws; }
-        const a=0.16+0.22*(0.5+0.5*Math.sin(s.tw));
+        const a=Math.min(0.9,(0.16+0.22*(0.5+0.5*Math.sin(s.tw)))*(s.mul||1));
         ctx.fillStyle=`rgba(${s.col[0]},${s.col[1]},${s.col[2]},${a})`;
         ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,6.2832); ctx.fill();
+      }
+      // occasional shooting star
+      if(!freeze){
+        const now=performance.now();
+        if(now>nextShoot){
+          shoots.push({x:Math.random()*W*0.85, y:Math.random()*H*0.35,
+            vx:Math.cos(0.4+Math.random()*0.5)*(7+Math.random()*4), vy:Math.sin(0.4+Math.random()*0.5)*(7+Math.random()*4), life:1});
+          nextShoot=now+4000+Math.random()*6000;
+        }
+      }
+      for(let i=shoots.length-1;i>=0;i--){
+        const s=shoots[i];
+        if(!freeze){ s.x+=s.vx; s.y+=s.vy; s.life-=0.011; }
+        if(s.life<=0||s.x>W+50||s.y>H+50){ shoots.splice(i,1); continue; }
+        const tx=s.x-s.vx*7, ty=s.y-s.vy*7;
+        const g=ctx.createLinearGradient(s.x,s.y,tx,ty);
+        g.addColorStop(0,`rgba(255,242,232,${0.85*s.life})`);
+        g.addColorStop(1,'rgba(255,242,232,0)');
+        ctx.strokeStyle=g; ctx.lineWidth=1.6; ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(s.x,s.y); ctx.lineTo(tx,ty); ctx.stroke();
+        ctx.fillStyle=`rgba(255,246,238,${s.life})`; ctx.beginPath(); ctx.arc(s.x,s.y,1.4,0,6.2832); ctx.fill();
       }
       // aurora + faint nebula
       for(const a of auro){
