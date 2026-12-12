@@ -521,78 +521,86 @@
 
   document.getElementById('menuBtn').addEventListener('click',()=>{location.hash='contact';});
 
-  // Ambient glow drift + cursor smoke trail
+  // Dot-grid with cursor spotlight + soft ambient glow
   (function(){
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduce) return;
     const fine = matchMedia('(pointer:fine)').matches;
     const cv = document.getElementById('fx');
     if(!cv) return;
     const ctx = cv.getContext('2d');
-    let W,H,DPR;
-    function resize(){
+    const SP = 34, R = 165, ACC = [250,76,79];
+    let W,H,DPR, grid, gctx, dots=[];
+    function build(){
       DPR = Math.min(2, window.devicePixelRatio||1);
-      W = cv.width = Math.floor(innerWidth*DPR);
-      H = cv.height = Math.floor(innerHeight*DPR);
-      cv.style.width = innerWidth+'px'; cv.style.height = innerHeight+'px';
-    }
-    resize(); addEventListener('resize', resize);
-
-    const pal = [[250,76,79],[255,122,82],[255,88,120]];
-
-    // slow ambient blobs ("coming and going")
-    const blobs = [];
-    for(let i=0;i<3;i++){
-      blobs.push({bx:0.2+Math.random()*0.6, by:0.15+Math.random()*0.55,
-        r:300+Math.random()*220, ph:Math.random()*6.28, sp:0.0016+Math.random()*0.0016,
-        amp:0.10+Math.random()*0.12, base:0.045+Math.random()*0.03, col:pal[i%pal.length]});
-    }
-
-    // cursor smoke
-    const ps = []; const MAX = 90;
-    let mx=innerWidth*0.5, my=innerHeight*0.4, sx=mx, sy=my, seen=false;
-    if(fine){ addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; seen=true; }); }
-    function spawn(x,y,v){
-      const n = Math.min(3, 1+Math.floor(v/7));
-      for(let i=0;i<n;i++){
-        if(ps.length>=MAX) ps.shift();
-        const col = pal[(Math.random()*pal.length)|0];
-        ps.push({x:x+(Math.random()-0.5)*16*DPR, y:y+(Math.random()-0.5)*16*DPR,
-          vx:(Math.random()-0.5)*0.5*DPR, vy:(-0.3-Math.random()*0.3)*DPR,
-          r:(14+Math.random()*22)*DPR, gr:(0.3+Math.random()*0.4)*DPR,
-          life:1, dec:0.009+Math.random()*0.008, col});
+      W = innerWidth; H = innerHeight;
+      cv.width = W*DPR; cv.height = H*DPR;
+      cv.style.width = W+'px'; cv.style.height = H+'px';
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+      grid = document.createElement('canvas');
+      grid.width = W*DPR; grid.height = H*DPR;
+      gctx = grid.getContext('2d'); gctx.setTransform(DPR,0,0,DPR,0,0);
+      gctx.fillStyle = 'rgba(255,255,255,0.045)';
+      dots = [];
+      for(let y=SP; y<H; y+=SP) for(let x=SP; x<W; x+=SP){
+        dots.push([x,y]);
+        gctx.beginPath(); gctx.arc(x,y,1.1,0,6.2832); gctx.fill();
       }
+      if(reduce) staticDraw();
     }
-    function blob(cx,cy,r,col,a){
-      const g = ctx.createRadialGradient(cx,cy,0,cx,cy,r);
-      g.addColorStop(0,`rgba(${col[0]},${col[1]},${col[2]},${a})`);
-      g.addColorStop(1,`rgba(${col[0]},${col[1]},${col[2]},0)`);
-      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,r,0,6.2832); ctx.fill();
+    function staticDraw(){ ctx.clearRect(0,0,W,H); ctx.drawImage(grid,0,0,W,H); }
+
+    // soft ambient glows under the grid
+    const pal = [[250,76,79],[255,122,82]];
+    const blobs = [];
+    for(let i=0;i<2;i++){
+      blobs.push({bx:0.25+i*0.5, by:0.3+Math.random()*0.3,
+        r:340+Math.random()*180, ph:Math.random()*6.28, sp:0.0014+Math.random()*0.0012,
+        amp:0.08+Math.random()*0.08, base:0.04+Math.random()*0.02, col:pal[i%pal.length]});
     }
+
+    let mx=W*0.5, my=H*0.4, sx=mx, sy=my, seen=false;
+    if(fine){ addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; seen=true; }); }
+
+    build(); addEventListener('resize', build);
+
     function frame(){
       ctx.clearRect(0,0,W,H);
+      // ambient warm glow
       ctx.globalCompositeOperation='lighter';
       for(const b of blobs){
         b.ph += b.sp;
         const cx=(b.bx+Math.cos(b.ph)*b.amp)*W, cy=(b.by+Math.sin(b.ph*0.8)*b.amp)*H;
-        blob(cx,cy,b.r*DPR,b.col,b.base*(0.6+0.4*Math.sin(b.ph*0.5)));
-      }
-      if(fine){
-        sx+=(mx-sx)*0.2; sy+=(my-sy)*0.2;
-        const v=Math.hypot(mx-sx,my-sy);
-        if(seen && v>0.5) spawn(sx*DPR, sy*DPR, v);
-        for(let i=ps.length-1;i>=0;i--){
-          const p=ps[i];
-          p.x+=p.vx; p.y+=p.vy; p.r+=p.gr; p.vy-=0.004*DPR; p.vx*=0.985; p.vy*=0.985;
-          p.life-=p.dec;
-          if(p.life<=0){ ps.splice(i,1); continue; }
-          blob(p.x,p.y,p.r,p.col,p.life*0.09);
-        }
+        const a=b.base*(0.6+0.4*Math.sin(b.ph*0.5)), r=b.r;
+        const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r);
+        g.addColorStop(0,`rgba(${b.col[0]},${b.col[1]},${b.col[2]},${a})`);
+        g.addColorStop(1,`rgba(${b.col[0]},${b.col[1]},${b.col[2]},0)`);
+        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,r,0,6.2832); ctx.fill();
       }
       ctx.globalCompositeOperation='source-over';
+      // base dot grid
+      ctx.drawImage(grid,0,0,W,H);
+      // cursor spotlight
+      if(fine && seen){
+        sx+=(mx-sx)*0.12; sy+=(my-sy)*0.12;
+        ctx.globalCompositeOperation='lighter';
+        const gr=ctx.createRadialGradient(sx,sy,0,sx,sy,R*1.25);
+        gr.addColorStop(0,`rgba(${ACC[0]},${ACC[1]},${ACC[2]},0.14)`);
+        gr.addColorStop(1,`rgba(${ACC[0]},${ACC[1]},${ACC[2]},0)`);
+        ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(sx,sy,R*1.25,0,6.2832); ctx.fill();
+        const x0=sx-R,x1=sx+R,y0=sy-R,y1=sy+R;
+        for(let i=0;i<dots.length;i++){
+          const x=dots[i][0], y=dots[i][1];
+          if(x<x0||x>x1||y<y0||y>y1) continue;
+          const d=Math.hypot(x-sx,y-sy); if(d>R) continue;
+          const t=1-d/R;
+          ctx.fillStyle=`rgba(${ACC[0]},${ACC[1]},${ACC[2]},${0.7*t})`;
+          ctx.beginPath(); ctx.arc(x,y,1.1+2*t,0,6.2832); ctx.fill();
+        }
+        ctx.globalCompositeOperation='source-over';
+      }
       requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+    if(reduce) staticDraw(); else requestAnimationFrame(frame);
   })();
 </script>
 </body>
