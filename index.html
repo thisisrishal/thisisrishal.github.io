@@ -521,86 +521,80 @@
 
   document.getElementById('menuBtn').addEventListener('click',()=>{location.hash='contact';});
 
-  // Dot-grid with cursor spotlight + soft ambient glow
+  // Living background: drifting glow particles over a slow aurora
   (function(){
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = matchMedia('(pointer:fine)').matches;
     const cv = document.getElementById('fx');
     if(!cv) return;
     const ctx = cv.getContext('2d');
-    const SP = 34, R = 165, ACC = [250,76,79];
-    let W,H,DPR, grid, gctx, dots=[];
+    const ACC=[250,76,79], WARM=[255,138,76], PINK=[255,96,128], SOFT=[236,236,232];
+    let W,H,DPR, parts=[], auro=[];
     function build(){
       DPR = Math.min(2, window.devicePixelRatio||1);
       W = innerWidth; H = innerHeight;
       cv.width = W*DPR; cv.height = H*DPR;
       cv.style.width = W+'px'; cv.style.height = H+'px';
       ctx.setTransform(DPR,0,0,DPR,0,0);
-      grid = document.createElement('canvas');
-      grid.width = W*DPR; grid.height = H*DPR;
-      gctx = grid.getContext('2d'); gctx.setTransform(DPR,0,0,DPR,0,0);
-      gctx.fillStyle = 'rgba(255,255,255,0.11)';
-      dots = [];
-      for(let y=SP; y<H; y+=SP) for(let x=SP; x<W; x+=SP){
-        dots.push([x,y]);
-        gctx.beginPath(); gctx.arc(x,y,1.35,0,6.2832); gctx.fill();
+      const n = Math.max(32, Math.min(116, Math.floor(W*H/13000)));
+      const cols=[ACC,WARM,PINK,SOFT,SOFT];
+      parts=[];
+      for(let i=0;i<n;i++){
+        parts.push({x:Math.random()*W, y:Math.random()*H,
+          vx:(Math.random()-0.5)*0.24, vy:(Math.random()-0.5)*0.24,
+          r:0.9+Math.random()*1.7, tw:Math.random()*6.28, tws:0.008+Math.random()*0.02,
+          col:cols[(Math.random()*cols.length)|0]});
       }
-      if(reduce) staticDraw();
+      const acol=[ACC,WARM,PINK];
+      auro=[];
+      for(let i=0;i<3;i++){
+        auro.push({bx:Math.random(), by:0.15+Math.random()*0.7, r:360+Math.random()*220,
+          ph:Math.random()*6.28, sp:0.0012+Math.random()*0.0011, amp:0.12+Math.random()*0.12,
+          base:0.05+Math.random()*0.03, col:acol[i%3]});
+      }
+      if(reduce) draw(true);
     }
-    function staticDraw(){ ctx.clearRect(0,0,W,H); ctx.drawImage(grid,0,0,W,H); }
-
-    // soft ambient glows under the grid
-    const pal = [[250,76,79],[255,122,82]];
-    const blobs = [];
-    for(let i=0;i<2;i++){
-      blobs.push({bx:0.25+i*0.5, by:0.3+Math.random()*0.3,
-        r:340+Math.random()*180, ph:Math.random()*6.28, sp:0.0014+Math.random()*0.0012,
-        amp:0.08+Math.random()*0.08, base:0.07+Math.random()*0.03, col:pal[i%pal.length]});
+    function rg(x,y,r,c,a){
+      const g=ctx.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,`rgba(${c[0]},${c[1]},${c[2]},${a})`);
+      g.addColorStop(1,`rgba(${c[0]},${c[1]},${c[2]},0)`);
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,6.2832); ctx.fill();
     }
-
-    let mx=W*0.5, my=H*0.4, sx=mx, sy=my, seen=false;
+    let mx=0, my=0, sx=0, sy=0, seen=false;
     if(fine){ addEventListener('mousemove', e=>{ mx=e.clientX; my=e.clientY; seen=true; }); }
 
     build(); addEventListener('resize', build);
 
-    function frame(){
+    function draw(freeze){
       ctx.clearRect(0,0,W,H);
-      // ambient warm glow
       ctx.globalCompositeOperation='lighter';
-      for(const b of blobs){
-        b.ph += b.sp;
-        const cx=(b.bx+Math.cos(b.ph)*b.amp)*W, cy=(b.by+Math.sin(b.ph*0.8)*b.amp)*H;
-        const a=b.base*(0.6+0.4*Math.sin(b.ph*0.5)), r=b.r;
-        const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r);
-        g.addColorStop(0,`rgba(${b.col[0]},${b.col[1]},${b.col[2]},${a})`);
-        g.addColorStop(1,`rgba(${b.col[0]},${b.col[1]},${b.col[2]},0)`);
-        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(cx,cy,r,0,6.2832); ctx.fill();
+      // slow drifting aurora
+      for(const a of auro){
+        if(!freeze) a.ph+=a.sp;
+        const cx=(a.bx+Math.cos(a.ph)*a.amp)*W, cy=(a.by+Math.sin(a.ph*0.8)*a.amp)*H;
+        rg(cx,cy,a.r,a.col,a.base*(0.6+0.4*Math.sin(a.ph*0.5)));
+      }
+      // soft glow trailing the cursor
+      if(fine && seen){ if(!freeze){ sx+=(mx-sx)*0.1; sy+=(my-sy)*0.1; } rg(sx,sy,210,ACC,0.10); }
+      // drifting twinkling particles
+      for(const p of parts){
+        if(!freeze){
+          p.x+=p.vx; p.y+=p.vy; p.tw+=p.tws;
+          if(p.x<-24)p.x=W+24; else if(p.x>W+24)p.x=-24;
+          if(p.y<-24)p.y=H+24; else if(p.y>H+24)p.y=-24;
+        }
+        let boost=0;
+        if(fine && seen){ const d=Math.hypot(p.x-sx,p.y-sy); if(d<175) boost=1-d/175; }
+        const tw=0.55+0.45*Math.sin(p.tw);
+        const a=(0.4+boost*0.5)*tw;
+        rg(p.x, p.y, (p.r+boost*1.6)*3.4, p.col, a*0.5);
+        ctx.fillStyle=`rgba(${p.col[0]},${p.col[1]},${p.col[2]},${Math.min(1,a+0.25)})`;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r+boost*1.2, 0, 6.2832); ctx.fill();
       }
       ctx.globalCompositeOperation='source-over';
-      // base dot grid
-      ctx.drawImage(grid,0,0,W,H);
-      // cursor spotlight
-      if(fine && seen){
-        sx+=(mx-sx)*0.12; sy+=(my-sy)*0.12;
-        ctx.globalCompositeOperation='lighter';
-        const gr=ctx.createRadialGradient(sx,sy,0,sx,sy,R*1.25);
-        gr.addColorStop(0,`rgba(${ACC[0]},${ACC[1]},${ACC[2]},0.14)`);
-        gr.addColorStop(1,`rgba(${ACC[0]},${ACC[1]},${ACC[2]},0)`);
-        ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(sx,sy,R*1.25,0,6.2832); ctx.fill();
-        const x0=sx-R,x1=sx+R,y0=sy-R,y1=sy+R;
-        for(let i=0;i<dots.length;i++){
-          const x=dots[i][0], y=dots[i][1];
-          if(x<x0||x>x1||y<y0||y>y1) continue;
-          const d=Math.hypot(x-sx,y-sy); if(d>R) continue;
-          const t=1-d/R;
-          ctx.fillStyle=`rgba(${ACC[0]},${ACC[1]},${ACC[2]},${0.7*t})`;
-          ctx.beginPath(); ctx.arc(x,y,1.35+2*t,0,6.2832); ctx.fill();
-        }
-        ctx.globalCompositeOperation='source-over';
-      }
-      requestAnimationFrame(frame);
     }
-    if(reduce) staticDraw(); else requestAnimationFrame(frame);
+    function frame(){ draw(false); requestAnimationFrame(frame); }
+    if(!reduce) requestAnimationFrame(frame);
   })();
 </script>
 </body>
