@@ -168,10 +168,14 @@
   .feature-list li{color:var(--muted);padding-left:22px;position:relative;font-size:15px;line-height:1.5}
   .feature-list li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
   .feature-tags{margin-bottom:24px}
-  .feature-cta{text-decoration:none}
+  .feature-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .feature-video{margin-top:64px}
+  .feature-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius);border:1px solid var(--line);background:#000}
   .phones{display:flex;justify-content:center;align-items:center;gap:14px}
   .phone{flex:1;max-width:188px;border-radius:26px;overflow:hidden;border:5px solid #1c1c22;box-shadow:0 22px 55px -22px rgba(0,0,0,.85);background:#000}
   .phone img{display:block;width:100%;height:auto}
+  .phones .phone{transition:transform .3s}
+  .phones:hover .phone:not(.phone--mid){transform:translateY(-6px)}
   .phone--mid{transform:translateY(-18px);z-index:2;max-width:198px;border-color:#24242b}
   @media(max-width:520px){.phone{max-width:140px}.phone--mid{max-width:148px}}
 
@@ -362,32 +366,39 @@
     <div class="feature-grid">
       <div class="feature-copy reveal">
         <div class="feature-head">
-          <img src="assets/trackely/icon.png" alt="Trackely app icon" class="feature-icon">
+          <img src="assets/trackely/icon.webp" alt="Trackely app icon" class="feature-icon">
           <div>
             <h3>Trackely</h3>
-            <span class="feature-sub">Auto Money Manager · Android</span>
+            <span class="feature-sub">UPI Expense Tracker · Android</span>
           </div>
           <span class="badge">Live on Google Play</span>
         </div>
         <p><strong>The problem:</strong> people abandon expense trackers because logging every payment by hand is tedious.</p>
         <p><strong>What I built:</strong> an app that logs spending <em>for</em> you. It reads bank SMS &amp; UPI payment alerts right on the phone and files each payment by amount, payee and category. No typing, no login, no bank password.</p>
         <ul class="feature-list">
-          <li><strong>Private by design</strong>: transactions never leave the device, with no account and no server</li>
-          <li><strong>Budgets &amp; alerts</strong> at 80% and 100% of your limits</li>
-          <li><strong>Insights</strong> that show where the money actually goes</li>
-          <li><strong>CSV &amp; PDF export</strong> and fingerprint app lock</li>
+          <li><strong>Google Pay statements</strong>: share the PDF and it adds the small payments banks may stop texting about, without counting twice</li>
+          <li><strong>Safe to spend today</strong>, after bills and savings, plus budgets, loans and EMIs</li>
+          <li><strong>Import from other apps</strong>: bring a CSV or Excel history, check it first, undo it if needed (new in 2.6)</li>
+          <li><strong>Private by design</strong>: payments stay on the phone, with no account and an optional backup to your own Google Drive</li>
         </ul>
         <div class="feature-tags tag-row">
           <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Riverpod</span><span class="tag">Drift · SQLite</span><span class="tag">Firebase</span>
         </div>
-        <a class="btn btn-primary feature-cta" href="https://play.google.com/store/apps/details?id=com.trackely.expensetracker" target="_blank" rel="noopener">View on Google Play ↗</a>
+        <div class="feature-ctas">
+          <a class="btn btn-primary" href="https://thisisrishal.github.io/trackely-app/">Explore Trackely →</a>
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.trackely.expensetracker" target="_blank" rel="noopener">Google Play ↗</a>
+        </div>
       </div>
 
-      <div class="phones reveal">
-        <div class="phone"><img src="assets/trackely/home.png" alt="Trackely home screen" loading="lazy"></div>
-        <div class="phone phone--mid"><img src="assets/trackely/budgets.png" alt="Trackely budgets and goals screen" loading="lazy"></div>
-        <div class="phone"><img src="assets/trackely/privacy.png" alt="Trackely privacy screen" loading="lazy"></div>
-      </div>
+      <a class="phones reveal" href="https://thisisrishal.github.io/trackely-app/" aria-label="Explore the Trackely site">
+        <span class="phone"><img src="assets/trackely/home_white.webp" width="640" height="1386" alt="Trackely home screen in the white theme" loading="lazy"></span>
+        <span class="phone phone--mid"><img src="assets/trackely/missing_black.webp" width="640" height="1386" alt="Trackely pointing out money that went out without a record" loading="lazy"></span>
+        <span class="phone"><img src="assets/trackely/insights_white.webp" width="640" height="1386" alt="Trackely spending by category" loading="lazy"></span>
+      </a>
+    </div>
+
+    <div class="feature-video reveal">
+      <video controls playsinline preload="none" poster="assets/trackely/poster.webp" width="1920" height="1080" aria-label="Trackely in 21 seconds"><source src="assets/trackely/trackely.mp4" type="video/mp4"></video>
     </div>
   </section>
 
