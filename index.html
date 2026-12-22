@@ -167,11 +167,11 @@
   .feature-list li{color:var(--muted);padding-left:22px;position:relative;font-size:15px;line-height:1.5}
   .feature-list li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
   .feature-tags{margin-bottom:24px}
-  .feature-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
-  .cta-sm{padding:8px 16px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-size:14px;font-weight:500;transition:background .2s}
+  .feature-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .cta-sm{padding:8px 16px;background:var(--bg);border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-size:14px;font-weight:500;transition:background .2s}
   .cta-sm:hover{background:var(--accent-dim)}
-  .cta-link{padding:8px 0;color:var(--muted);font-size:14px;transition:color .2s}
-  .cta-link:hover{color:var(--text)}
+  .cta-sm--plain{border-color:var(--faint);color:var(--text)}
+  .cta-sm--plain:hover{border-color:var(--text);background:var(--card)}
   .phones{display:flex;justify-content:center;align-items:center;gap:14px}
   .phone{flex:1;max-width:188px;border-radius:26px;overflow:hidden;border:5px solid #1c1c22;box-shadow:0 22px 55px -22px rgba(0,0,0,.85);background:#000}
   .phone img{display:block;width:100%;height:auto}
@@ -385,7 +385,7 @@
         </div>
         <div class="feature-ctas">
           <a class="cta-sm" href="https://thisisrishal.github.io/trackely-app/">Explore Trackely →</a>
-          <a class="cta-link" href="https://play.google.com/store/apps/details?id=com.trackely.expensetracker" target="_blank" rel="noopener">Google Play ↗</a>
+          <a class="cta-sm cta-sm--plain" href="https://play.google.com/store/apps/details?id=com.trackely.expensetracker" target="_blank" rel="noopener">Google Play ↗</a>
         </div>
       </div>
 
