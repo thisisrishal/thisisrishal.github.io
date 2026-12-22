@@ -101,9 +101,6 @@
   /* ABOUT */
   .about-lead{max-width:760px}
   .about-lead p+p{margin-top:18px}
-  .about-head{display:flex;align-items:center;gap:20px}
-  .avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid var(--line);box-shadow:0 8px 24px -12px rgba(0,0,0,.8);flex:none}
-  @media(max-width:600px){.avatar{width:58px;height:58px}}
   .about-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--line)}
   .stat{padding:26px 24px;border-right:1px solid var(--line)}
   .stat:last-child{border-right:0;padding-right:0}
@@ -285,10 +282,7 @@
   <section id="about">
     <div class="reveal">
       <div class="eyebrow">01 · About</div>
-      <div class="about-head">
-        <img class="avatar" src="assets/me.webp" alt="Mohammed Rishal" width="72" height="72" loading="lazy">
-        <h2 class="sec-title">A bit about me</h2>
-      </div>
+      <h2 class="sec-title">A bit about me</h2>
     </div>
     <div class="about-lead reveal">
       <p>I'm a software engineer with <strong>4+ years of experience</strong> building things across the stack, from cross-platform mobile apps to custom web applications and content-driven websites. I started in mobile development and grew into full-stack web work.</p>
